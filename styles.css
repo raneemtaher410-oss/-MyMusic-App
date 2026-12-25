@@ -35,14 +35,19 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--accent);ou
 .notice{min-height:22px;color:var(--muted);font-size:14px;margin:8px 0}
 .track-list{display:grid;gap:8px}
 .track-card{display:flex;align-items:center;gap:12px;padding:11px 12px;border:1px solid var(--line);border-radius:15px;background:var(--panel);backdrop-filter:blur(12px);min-width:0}
-.track-art{width:47px;height:47px;flex:0 0 47px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#32254a,#171626);color:#e6ccff;font-size:22px}
+.track-art{width:47px;height:47px;flex:0 0 47px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#32254a,#171626);color:#e6ccff;font-size:22px;overflow:hidden}
+.track-art img{width:100%;height:100%;object-fit:cover}
 .track-info{min-width:0;flex:1}
-.track-info strong,.track-info span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track-info strong,.track-info span,.track-info small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .track-info span{font-size:13px;color:var(--muted)}
+.track-info .track-album{font-size:12px;color:var(--muted);opacity:.85}
+.track-info .track-platform{font-size:11px;color:var(--accent);line-height:1.3}
 .badge{font-size:11px;color:#ffe1a0;border:1px solid #e6a14c77;border-radius:20px;padding:1px 7px;margin-inline-start:5px}
 .track-actions{display:flex;gap:5px;flex-wrap:wrap}
 .track-actions button{border:1px solid var(--line);background:transparent;border-radius:9px;padding:7px 9px;font-size:13px}
 .track-actions button:hover{border-color:var(--accent)}
+.track-actions .platform-link{display:inline-grid;place-items:center;width:34px;border:1px solid var(--line);background:transparent;border-radius:9px;padding:5px;color:var(--accent);text-decoration:none;font-size:18px}
+.track-actions .platform-link:hover{border-color:var(--accent)}
 .empty-state{display:none;text-align:center;padding:30px 15px;color:var(--muted);border:1px dashed var(--line);border-radius:16px;margin-top:12px}
 .library-actions{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
 .file-button{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}

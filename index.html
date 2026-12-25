@@ -40,10 +40,16 @@
         <label class="sr-only" for="query" data-i18n="searchPlaceholder">اسم أغنية أو فنان</label>
         <input id="query" type="search" required maxlength="160" placeholder="اسم أغنية أو فنان" autocomplete="off">
         <select id="sourceSelect" aria-label="مصدر البحث">
-          <option value="youtube">YouTube</option>
-          <option value="audius">Audius</option>
-          <option value="jamendo">Jamendo</option>
-          <option value="archive">Internet Archive</option>
+          <optgroup label="منصات الموسيقى" data-i18n-label="platforms">
+            <option value="youtube">YouTube</option>
+            <option value="spotify">Spotify</option>
+            <option value="ytmusic">YouTube Music</option>
+          </optgroup>
+          <optgroup label="مصادر موسيقى إضافية" data-i18n-label="moreSources">
+            <option value="audius">Audius</option>
+            <option value="jamendo">Jamendo</option>
+            <option value="archive">Internet Archive</option>
+          </optgroup>
         </select>
         <button class="primary-button" type="submit" data-i18n="search">بحث</button>
       </form>
@@ -71,6 +77,18 @@
 
     <section id="settingsView" class="view" aria-labelledby="settingsTitle">
       <h1 id="settingsTitle" data-i18n="settingsHeading">الإعدادات</h1>
+      <div class="settings-card">
+        <h2>Spotify</h2>
+        <p class="muted" data-i18n="spotifySetup">Add your Spotify app's public Client ID. Sign-in uses Spotify's official PKCE flow; no client secret is used.</p>
+        <label for="spotifyClientId">Spotify Client ID</label>
+        <input id="spotifyClientId" type="text" inputmode="text" autocomplete="off" spellcheck="false">
+        <p class="muted"><span data-i18n="spotifyRedirect">Register this exact redirect URI in your Spotify app settings:</span><br><code id="spotifyRedirectUri"></code></p>
+        <div class="key-row">
+          <button id="connectSpotifyBtn" class="primary-button" data-i18n="connectSpotify">Connect Spotify</button>
+          <button id="disconnectSpotifyBtn" class="secondary-button" data-i18n="disconnectSpotify">Disconnect</button>
+        </div>
+        <p id="spotifyStatus" class="notice" role="status" aria-live="polite"></p>
+      </div>
       <div class="settings-card">
         <h2>YouTube Data API</h2>
         <p class="muted" data-i18n="youtubeKeyHelp">أدخل مفتاحك للبحث. لا يُحفظ المفتاح داخل ملفات التطبيق.</p>
