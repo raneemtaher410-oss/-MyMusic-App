@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111019">
+  <meta name="description" content="My Music — مشغل موسيقى يعمل دون اتصال">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <title>My Music</title>
+</head>
+<body class="theme-dark">
+  <div class="backdrop" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="My Music"><img src="./assets/icon.svg" alt=""><span>My Music</span></a>
+    <button id="installBtn" class="quiet-button" hidden data-i18n="install">تثبيت التطبيق</button>
+    <button id="themeBtn" class="icon-button" aria-label="تغيير المظهر" title="تغيير المظهر">☼</button>
+    <button id="languageBtn" class="quiet-button" aria-label="Switch language">English</button>
+  </header>
+
+  <main>
+    <section id="homeView" class="view active" aria-labelledby="homeTitle">
+      <div class="hero">
+        <p class="eyebrow" data-i18n="welcome">مساحتك الموسيقية</p>
+        <h1 id="homeTitle" data-i18n="homeHeading">موسيقاك، في أي مكان</h1>
+        <p data-i18n="homeText">احفظ ملفاتك هنا واستمع إليها حتى دون اتصال بالإنترنت.</p>
+        <button class="primary-button" data-go="searchView" data-i18n="findMusic">ابحث عن موسيقى</button>
+      </div>
+      <div class="section-heading"><h2 data-i18n="recentlyAdded">أُضيفت مؤخرًا</h2><button class="text-button" data-go="libraryView" data-i18n="seeAll">عرض المكتبة</button></div>
+      <div id="homeTracks" class="track-list"></div>
+      <div id="homeEmpty" class="empty-state" data-i18n="emptyLibrary">مكتبتك فارغة. استورد ملفات صوتية من هاتفك للبدء.</div>
+    </section>
+
+    <section id="searchView" class="view" aria-labelledby="searchTitle">
+      <h1 id="searchTitle" data-i18n="searchHeading">ابحث عن موسيقى</h1>
+      <p class="muted" data-i18n="searchHelp">ابحث في خدمات الموسيقى. يحتاج البحث إلى اتصال بالإنترنت.</p>
+      <form id="searchForm" class="search-form">
+        <label class="sr-only" for="query" data-i18n="searchPlaceholder">اسم أغنية أو فنان</label>
+        <input id="query" type="search" required maxlength="160" placeholder="اسم أغنية أو فنان" autocomplete="off">
+        <select id="sourceSelect" aria-label="مصدر البحث">
+          <option value="youtube">YouTube</option>
+          <option value="audius">Audius</option>
+          <option value="jamendo">Jamendo</option>
+          <option value="archive">Internet Archive</option>
+        </select>
+        <button class="primary-button" type="submit" data-i18n="search">بحث</button>
+      </form>
+      <div id="searchNotice" class="notice" role="status" aria-live="polite"></div>
+      <div id="searchResults" class="track-list"></div>
+    </section>
+
+    <section id="libraryView" class="view" aria-labelledby="libraryTitle">
+      <div class="section-heading"><div><h1 id="libraryTitle" data-i18n="libraryHeading">مكتبتي</h1><p class="muted" data-i18n="libraryHelp">الملفات المحفوظة تبقى على هذا الجهاز.</p></div></div>
+      <div class="library-actions">
+        <label class="primary-button file-button"><span data-i18n="import">استيراد من الهاتف</span><input id="fileInput" type="file" accept="audio/*" multiple></label>
+        <button id="exportBtn" class="secondary-button" data-i18n="export">تصدير نسخة احتياطية</button>
+        <label class="secondary-button file-button"><span data-i18n="restore">استعادة نسخة احتياطية</span><input id="backupInput" type="file" accept="application/json,.json"></label>
+      </div>
+      <div id="importNotice" class="notice" role="status" aria-live="polite"></div>
+      <div class="library-tabs">
+        <button class="filter-button selected" data-filter="all" data-i18n="allSongs">كل الأغاني</button>
+        <button class="filter-button" data-filter="favorites" data-i18n="favorites">المفضلة</button>
+        <button id="createPlaylistBtn" class="filter-button" data-i18n="newPlaylist">＋ قائمة جديدة</button>
+      </div>
+      <div id="playlistList" class="playlist-list"></div>
+      <div id="libraryTracks" class="track-list"></div>
+      <div id="libraryEmpty" class="empty-state" data-i18n="libraryEmpty">لا توجد أغانٍ محفوظة بعد.</div>
+    </section>
+
+    <section id="settingsView" class="view" aria-labelledby="settingsTitle">
+      <h1 id="settingsTitle" data-i18n="settingsHeading">الإعدادات</h1>
+      <div class="settings-card">
+        <h2>YouTube Data API</h2>
+        <p class="muted" data-i18n="youtubeKeyHelp">أدخل مفتاحك للبحث. لا يُحفظ المفتاح داخل ملفات التطبيق.</p>
+        <label for="youtubeKey">YouTube API key</label>
+        <div class="key-row"><input id="youtubeKey" type="password" autocomplete="off" spellcheck="false"><button id="toggleYoutubeKey" class="secondary-button" data-i18n="show">إظهار</button></div>
+        <h2>Jamendo</h2>
+        <p class="muted" data-i18n="jamendoKeyHelp">أدخل Client ID المجاني للبحث في Jamendo.</p>
+        <label for="jamendoKey">Jamendo Client ID</label>
+        <input id="jamendoKey" type="password" autocomplete="off" spellcheck="false">
+        <button id="saveKeysBtn" class="primary-button" data-i18n="saveKeys">حفظ الإعدادات</button>
+      </div>
+      <div class="settings-card">
+        <h2 data-i18n="storageHeading">التخزين على الجهاز</h2>
+        <p class="muted" data-i18n="storageHelp">اطلب من المتصفح الاحتفاظ بملفات الموسيقى داخل التطبيق. قد يرفض المتصفح الطلب.</p>
+        <button id="persistBtn" class="secondary-button" data-i18n="persist">طلب تخزين دائم</button>
+        <p id="storageStatus" class="notice" role="status"></p>
+      </div>
+      <div class="settings-card">
+        <h2 data-i18n="offlineHeading">حول العمل دون اتصال</h2>
+        <p class="muted" data-i18n="offlineHelp">يفتح التطبيق وملفاتك المحفوظة دون إنترنت بعد أول زيارة. البحث والبث من الإنترنت يحتاجان إلى اتصال.</p>
+      </div>
+    </section>
+  </main>
+
+  <section id="playerBar" class="player-bar" aria-label="مشغل الموسيقى">
+    <div class="now-playing">
+      <div class="mini-art">♫</div>
+      <div class="now-copy"><strong id="nowTitle" data-i18n="nothingPlaying">لا شيء قيد التشغيل</strong><span id="nowArtist"></span></div>
+    </div>
+    <div class="player-controls">
+      <button id="shuffleBtn" class="player-button" aria-label="Shuffle" title="Shuffle">🔀</button>
+      <button id="previousBtn" class="player-button" aria-label="Previous">⏮</button>
+      <button id="playPauseBtn" class="play-button" aria-label="Play">▶</button>
+      <button id="nextBtn" class="player-button" aria-label="Next">⏭</button>
+      <button id="repeatBtn" class="player-button" aria-label="Repeat" title="Repeat">↻</button>
+      <button id="queueToggleBtn" class="player-button" aria-label="Queue" title="Queue">☷</button>
+    </div>
+    <div class="progress-row"><span id="currentTime">0:00</span><input id="seekBar" type="range" min="0" max="1000" value="0" aria-label="موضع التشغيل"><span id="duration">0:00</span></div>
+    <div class="volume-row"><span aria-hidden="true">🔊</span><input id="volumeBar" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume"></div>
+    <div id="queuePanel" class="queue-panel" hidden></div>
+    <div id="youtubeHost" class="youtube-host" aria-label="YouTube player"></div>
+    <audio id="audioPlayer" preload="metadata"></audio>
+  </section>
+  <nav class="bottom-nav" aria-label="التنقل">
+    <button class="nav-button active" data-view="homeView"><span>⌂</span><b data-i18n="home">الرئيسية</b></button>
+    <button class="nav-button" data-view="searchView"><span>⌕</span><b data-i18n="searchNav">بحث</b></button>
+    <button class="nav-button" data-view="libraryView"><span>♫</span><b data-i18n="library">المكتبة</b></button>
+    <button class="nav-button" data-view="settingsView"><span>⚙</span><b data-i18n="settings">الإعدادات</b></button>
+  </nav>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
