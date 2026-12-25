@@ -5,15 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#111019">
   <meta name="description" content="My Music — مشغل موسيقى يعمل دون اتصال">
-  <link rel="manifest" href="./manifest.json">
-  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="manifest" href="/MyMusic-App/manifest.json">
+  <link rel="icon" href="/MyMusic-App/assets/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="/MyMusic-App/assets/icon-192.png">
+  <link rel="stylesheet" href="/MyMusic-App/styles.css">
   <title>My Music</title>
 </head>
 <body class="theme-dark">
   <div class="backdrop" aria-hidden="true"></div>
   <header class="topbar">
-    <a class="brand" href="#" aria-label="My Music"><img src="./assets/icon.svg" alt=""><span>My Music</span></a>
+    <a class="brand" href="#" aria-label="My Music"><img src="/MyMusic-App/assets/icon-192.png" alt=""><span>My Music</span></a>
     <button id="installBtn" class="quiet-button" hidden data-i18n="install">تثبيت التطبيق</button>
     <button id="themeBtn" class="icon-button" aria-label="تغيير المظهر" title="تغيير المظهر">☼</button>
     <button id="languageBtn" class="quiet-button" aria-label="Switch language">English</button>
@@ -120,6 +121,6 @@
     <button class="nav-button" data-view="settingsView"><span>⚙</span><b data-i18n="settings">الإعدادات</b></button>
   </nav>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="./app.js" defer></script>
+  <script src="/MyMusic-App/app.js" defer></script>
 </body>
 </html>
