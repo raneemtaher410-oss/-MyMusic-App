@@ -3,8 +3,8 @@
 html{min-height:100%;scroll-behavior:smooth}
 body{margin:0;min-height:100vh;padding:0 0 250px;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
 body.theme-light{color-scheme:light;--bg:#f4f0fa;--panel:rgba(255,255,255,.87);--text:#1e1830;--muted:#5e566d;--line:rgba(42,27,64,.15);--accent:#6e43b7;--accent2:#7b59d1;--shadow:0 12px 36px #35245b22}
-.backdrop{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,#100f18bd,#100f18e8 45%,var(--bg)),url("/MyMusic-App/assets/dark.svg") center/cover no-repeat;opacity:.92}
-.theme-light .backdrop{background:linear-gradient(180deg,#2316378c,var(--bg) 72%),url("/MyMusic-App/assets/light.svg") center/cover no-repeat}
+.backdrop{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,#100f18bd,#100f18e8 45%,var(--bg)),url("./assets/dark.svg") center/cover no-repeat;opacity:.92}
+.theme-light .backdrop{background:linear-gradient(180deg,#2316378c,var(--bg) 72%),url("./assets/light.svg") center/cover no-repeat}
 button,input,select{font:inherit}
 button{cursor:pointer;color:inherit}
 .topbar{height:68px;display:flex;align-items:center;gap:14px;padding:0 max(18px,calc((100vw - 1060px)/2));border-bottom:1px solid var(--line);background:var(--panel);backdrop-filter:blur(16px);position:sticky;top:0;z-index:5}

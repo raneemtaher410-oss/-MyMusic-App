@@ -7,7 +7,7 @@
 ## رفع الملفات إلى GitHub Pages من الهاتف
 
 1. نزّل ملف `My-Music-PWA.zip` إلى هاتفك، ثم افتحه من تطبيق «الملفات» أو مدير التنزيلات واختر **استخراج**. ستظهر مجلدات وملفات التطبيق.
-2. سجّل الدخول إلى [github.com](https://github.com)، واضغط **＋** ثم **New repository**. سمِّ المستودع `MyMusic-App` بالضبط، واجعله **Public**، ثم أنشئه. ملفات هذا الإصدار معدّة لهذا الاسم ومسار Pages `/MyMusic-App/`.
+2. سجّل الدخول إلى [github.com](https://github.com)، واضغط **＋** ثم **New repository**. سمِّ المستودع `-MyMusic-App` بالضبط (بشرطة في بداية الاسم)، واجعله **Public**، ثم أنشئه. رابط Pages سيكون `https://YOUR-USERNAME.github.io/-MyMusic-App/`.
 3. من صفحة المستودع اختر **Add file** ثم **Upload files**. افتح المجلد المستخرج وحدد **كل محتوياته** (ومنها `index.html` و`manifest.json` و`sw.js` ومجلد `assets`) وارفعها إلى **جذر المستودع**. لا ترفع ملف ZIP وحده ولا تضع الملفات داخل مجلد إضافي. اضغط **Commit changes**.
 4. افتح **Settings → Pages**. تحت **Build and deployment** اختر **Deploy from a branch**، ثم الفرع `main` والمجلد `/(root)`، واضغط **Save**.
 5. انتظر حتى يظهر رابط الموقع في صفحة Pages، ثم افتحه في Chrome على Android واتركه يحمّل الملفات أول مرة. إذا لم يظهر مباشرة، انتظر قليلًا وأعد فتح الرابط.

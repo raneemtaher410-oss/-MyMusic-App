@@ -739,7 +739,9 @@ async function startApp() {
     notify(appState.lang === "ar" ? "تعذر فتح مساحة التخزين. تحقق من إعدادات المتصفح." : "Could not open app storage. Check browser settings.");
   }
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
-    navigator.serviceWorker.register("./sw.js").catch(() => {
+    navigator.serviceWorker.register("./sw.js", {
+      updateViaCache: "none"
+    }).catch(() => {
       notify(appState.lang === "ar" ? "تعذر تفعيل العمل دون اتصال." : "Offline support could not be enabled.");
     });
   }
